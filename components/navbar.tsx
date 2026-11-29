@@ -50,7 +50,8 @@ const routes = [
 type FestivalTheme = 'normal' | 'diwali' | 'eid' | 'christmas'
 
 // Festival theme can be set here. Options: 'normal', 'diwali', 'eid', 'christmas'
-const FESTIVAL_THEME: FestivalTheme = 'normal'
+const FESTIVAL_THEME: FestivalTheme = 'christmas'
+
 
 function Logo() {
   return (
@@ -61,32 +62,32 @@ function Logo() {
     >
       <div className="festival-decoration" aria-hidden="true">
 
-          {/* Hanging strings 
-          <span className="diwali-string string-left" />
-          <span className="diwali-string string-right" />*/}
+        {/* DIWALI */}
+        {FESTIVAL_THEME === 'diwali' && (
+          <>
+            {/* Hanging strings */}
+            <span className="diwali-string string-left" />
+            <span className="diwali-string string-right" />
 
-          {/* Golden ornaments 
-          <span className="diwali-ornament ornament-left">✺</span>
-          <span className="diwali-ornament ornament-right">✺</span>*/}
+            {/* Golden ornaments */}
+            <span className="diwali-ornament ornament-left">✺</span>
+            <span className="diwali-ornament ornament-right">✺</span>
 
-          {/* Red and golden canopy 
-          <div className="diwali-canopy">
-            <span className="canopy-gold" />
-          </div> */}
+            {/* Red and golden canopy */}
+            <div className="diwali-canopy">
+              <span className="canopy-gold" />
+            </div>
 
-          {/* Hanging Diyas 
-          <span className="diwali-diya diya-left">🪔</span>
-          <span className="diwali-diya diya-right">🪔</span>*/}
+            {/* Hanging Diyas */}
+            <span className="diwali-diya diya-left">🪔</span>
+            <span className="diwali-diya diya-right">🪔</span>
 
-          {/* Golden sparkles 
-          <span className="diwali-sparkle sparkle-one">✺</span>
-          <span className="diwali-sparkle sparkle-two">✺</span>
-          <span className="diwali-sparkle sparkle-three">✺</span>*/}
-
-      
-
-
-
+            {/* Golden sparkles */}
+            <span className="diwali-sparkle sparkle-one">✺</span>
+            <span className="diwali-sparkle sparkle-two">✺</span>
+            <span className="diwali-sparkle sparkle-three">✺</span>
+          </>
+        )}
 
         {/* EID */}
         {FESTIVAL_THEME === 'eid' && (
@@ -102,19 +103,32 @@ function Logo() {
           </>
         )}
 
-        {/* CHRISTMAS */}
-        {FESTIVAL_THEME === 'christmas' && (
-          <>
-            <span className="christmas-hat">🎅</span>
-            <span className="christmas-star christmas-star-one">✦</span>
-            <span className="christmas-star christmas-star-two">✧</span>
-            <span className="christmas-star christmas-star-three">✦</span>
-            <span className="christmas-snow snow-one">❄</span>
-            <span className="christmas-snow snow-two">❄</span>
-            <span className="christmas-ball ball-left">●</span>
-            <span className="christmas-ball ball-right">●</span>
-          </>
-        )}
+     
+
+{FESTIVAL_THEME === 'christmas' && (
+  <>
+    {/* Christmas Santa Hat */}
+    <span className="christmas-hat">
+  <img src="/santas cap.png" alt="Santa Hat" />
+</span>
+
+
+  
+    <span className="christmas-star christmas-star-one">✦</span>
+    <span className="christmas-star christmas-star-two">✧</span>
+    <span className="christmas-star christmas-star-three">✦</span>
+
+   
+    <span className="christmas-snow snow-one">❄</span>
+    <span className="christmas-snow snow-two">❄</span>
+
+    <span className="christmas-ball ball-left">●</span>
+    <span className="christmas-ball ball-right">●</span>
+
+    
+  </>
+)}
+
 
       </div>
 
@@ -126,6 +140,45 @@ function Logo() {
     </a>
   )
 }
+
+
+
+
+export function ChristmasHomepageDecoration() {
+  if (FESTIVAL_THEME !== 'christmas') return null
+
+  return (
+    <div className="christmas-home-decoration" aria-hidden="true">
+      
+    
+
+     <div className="christmas-flying-santa">
+          <img
+            src="/Santa’s Festive Sleigh Ride.png"
+            alt="Santa flying with reindeer"
+          />
+</div>
+
+      <div className="christmas-home-snow">
+        {Array.from({ length: 65 }, (_, i) => (
+          <span
+            key={i}
+            style={{
+              left: `${(i * 37) % 100}%`,
+              animationDuration: `${8 + (i % 9)}s`,
+              animationDelay: `${-(i % 14)}s`,
+              fontSize: `${10 + (i % 4) * 5}px`,
+            }}
+          >
+            ❄
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+
 
 
 

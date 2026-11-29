@@ -7,10 +7,12 @@ import ShippingAnimation from "@/components/home/shipping-animation";
 import CompanyStats from "@/components/home/company-stats";
 import ContainerTypes from "@/components/home/container-types";
 import News from "@/components/home/news";
+import { ChristmasHomepageDecoration } from "@/components/navbar";
 
 export default function Page() {
   return (
     <main>
+      <ChristmasHomepageDecoration />
       {/* page content */}
       <Hero />
       <ShippingAnimation />

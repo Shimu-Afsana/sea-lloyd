@@ -23,7 +23,7 @@ const slides = [
   },
   {
     image:
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/sealloyd%20container%201-t9TRM5MLNP3x3VmuVKyiQcQsZgflD0.jpeg',
+      'http://localhost:3000/sealloyd%20container%203.jpeg',
     eyebrow: 'CONTAINER LOGISTICS • BUILT TO SCALE',
     title: 'SEALLOYD MADE SHIPPING',
     description: 'Connecting global markets with trusted shipping solutions.',
