@@ -7,3 +7,5 @@
 - Updated vessel schedule data.
 - Improved schedule table layout.
 
+### [0.1.2]
+- Modified: Error Accessing Other Apps
